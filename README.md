@@ -40,6 +40,7 @@ flowchart LR
 |---|---|---|
 | [`limpar-ram`](limpar-ram) | Esvazia a "lista em espera" da RAM **só** quando há menos de 1 GB livre. Não mexe na memória dos programas. | de 30 em 30 min |
 | [`desligar-noite`](desligar-noite) | Desliga o PC de madrugada, **exceto** se alguém o estiver a usar, se a GPU ou a CPU estiverem ocupadas, se o Claude Code estiver a trabalhar ou se um programa da tua lista estiver aberto. Volta a tentar de 15 em 15 min. | 01:00 |
+| [`atualizar-ao-desligar`](atualizar-ao-desligar) | Antes de desligar à noite, vê o que há no Windows Update e no winget e diz o que **instalaria** (só software de segurança e os programas da tua lista). Por agora é só ensaio: não instala nada. | com o desligar noturno |
 | [`reinicio-reserva`](reinicio-reserva) | Reinicia o PC se ficou ligado e está parado há 30 min. | 05:00 |
 | [`manutencao`](manutencao) | Limpa temporários, relatórios de erro, a cache de atualizações e o Docker. Vigia a saúde dos discos e o espaço livre. | diária às 13:30, semanal ao domingo às 14:00 |
 | [`vigia-servicos`](vigia-servicos) | Vê se os teus serviços respondem. Se um falha duas vezes seguidas, volta a arrancá-lo, **no máximo 3 vezes em 24 h** e cada vez mais espaçado (logo, 30 min, 60 min); depois para e pede ajuda no Discord. Avisa se o PC se desligou de repente (falta de luz). | de 5 em 5 min |

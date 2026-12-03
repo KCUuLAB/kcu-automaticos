@@ -67,6 +67,16 @@ while ($true) {
     Start-Sleep 900
 }
 
+# Atualizar ao desligar (opcional): se a pasta ..\atualizar-ao-desligar existir, ve o que instalaria (so ensaio).
+# Uma falha aqui nunca impede o desligar.
+$fAtu = Join-Path $aqui '..\atualizar-ao-desligar\atualizar_ao_desligar.ps1'
+if (Test-Path $fAtu) {
+    try {
+        $rAtu = [string](@(& $fAtu) | Select-Object -Last 1)
+        Log $rAtu
+        if (-not $Ensaio -and $rAtu -match 'instalaria [1-9]|falhou|passou do tempo') { Enviar-Discord "${env:COMPUTERNAME}: $rAtu" 'Desligar noturno' | Out-Null }
+    } catch { Log "atualizar ao desligar falhou: $($_.Exception.Message)" }
+}
 if ($Ensaio) { Log 'livre: a serio desligava agora'; return }
 Log 'livre: a desligar'
 shutdown.exe /s /t 60 /c "Desligar noturno. Para cancelar: shutdown /a"

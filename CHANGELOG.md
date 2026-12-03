@@ -8,6 +8,7 @@ Cada versão fica ligada ao episódio em que foi mostrada. As ideias da comunida
 
 ## [Por lançar]: 2026-11-27
 
+- **Atualizar ao desligar** (novo): antes de desligar à noite, vê o Windows Update e o winget e escreve o que instalaria, com salvaguardas (espaço livre, hora, `nao_atualizar.txt`). Só ensaio: não instala nada. O `desligar-noite` chama-o se a pasta existir.
 - **Medir FPS** (novo): mede um jogo com o PresentMon oficial da Intel durante N segundos, deita fora os primeiros, e dá o FPS médio, o 1 % baixo, os frametimes e quem limita (CPU ou GPU). Grava o CSV e um resumo `ultima-medicao.json`, e volta a analisar capturas antigas com `-Csv`.
 - **Sensores** (novo): temperaturas do CPU e da GPU com o LibreHardwareMonitor e saúde dos discos com o `smartctl`, limites num `limites.json`, avisos só quando um alerta abre ou fecha, e sinal de vida opcional para o Healthchecks.
 - **Alertas** (novo): o mesmo formato em Python e PowerShell, com catálogo. Cada aviso leva equipamento, serviço, hora, problema, evidência, impacto, histórico de 7 dias, causa provável, solução e estado, com nível `CRITICAL`, `HIGH`, `MEDIUM` ou `LOW`.
