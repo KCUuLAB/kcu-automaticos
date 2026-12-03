@@ -146,7 +146,7 @@ Não devia: ele não desliga se usaste o rato ou o teclado nos últimos 20 min, 
 Sim. Nesse caso tira o `desligar-noite` e fica com o vigia, a manutenção e o limpar RAM.
 
 **Tenho uma ideia.**
-Vai às [Discussions](https://github.com/KCUuLAB/.github/discussions/categories/ideas).
+Vai às [Discussions](https://github.com/orgs/KCUuLAB/discussions/categories/ideas).
 
 ## Mais do KCU Lab
 
