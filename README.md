@@ -1,5 +1,9 @@
 # KCU Automáticos ⚙️
 
+<p align="center">
+  <img src=".github/capa.png" alt="kcu-automaticos" width="820">
+</p>
+
 [![Verificar](https://github.com/KCUuLAB/kcu-automaticos/actions/workflows/verificar.yml/badge.svg)](https://github.com/KCUuLAB/kcu-automaticos/actions/workflows/verificar.yml)
 
 **Os scripts que mantêm os nossos PCs Windows a funcionar sozinhos.** Limpam a RAM quando faz falta, desligam o PC de madrugada sem cortar o trabalho a ninguém, fazem manutenção, voltam a arrancar serviços que caem, vigiam temperaturas e discos e avisam no Discord quando algo corre mal, a dizer o que se passa e o que fazer.
