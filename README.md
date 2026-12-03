@@ -1,6 +1,6 @@
 # KCU Automáticos ⚙️
 
-[![Verificar](https://github.com/KCUServices/kcu-automaticos/actions/workflows/verificar.yml/badge.svg)](https://github.com/KCUServices/kcu-automaticos/actions/workflows/verificar.yml)
+[![Verificar](https://github.com/KCUuLAB/kcu-automaticos/actions/workflows/verificar.yml/badge.svg)](https://github.com/KCUuLAB/kcu-automaticos/actions/workflows/verificar.yml)
 
 **Os scripts que mantêm os nossos PCs Windows a funcionar sozinhos.** Limpam a RAM quando faz falta, desligam o PC de madrugada sem cortar o trabalho a ninguém, fazem manutenção, voltam a arrancar serviços que caem, vigiam temperaturas e discos e avisam no Discord quando algo corre mal, a dizer o que se passa e o que fazer.
 
@@ -146,14 +146,14 @@ Não devia: ele não desliga se usaste o rato ou o teclado nos últimos 20 min, 
 Sim. Nesse caso tira o `desligar-noite` e fica com o vigia, a manutenção e o limpar RAM.
 
 **Tenho uma ideia.**
-Vai às [Discussions](https://github.com/orgs/KCUServices/discussions/categories/ideas).
+Vai às [Discussions](https://github.com/KCUuLAB/.github/discussions/categories/ideas).
 
-## Mais da KCU Services
+## Mais do KCU Lab
 
-O setup completo onde isto corre está no [kcu-stack](https://github.com/KCUServices/kcu-stack). Outros projetos em [github.com/KCUServices](https://github.com/KCUServices).
+O setup completo onde isto corre está no [kcu-stack](https://github.com/KCUuLAB/kcu-stack). Outras ferramentas em [github.com/KCUuLAB](https://github.com/KCUuLAB) e os vídeos no [YouTube](https://www.youtube.com/@KCUuLab).
 
 ## Licença
 
-[PolyForm Noncommercial 1.0.0](LICENSE): podes usar, estudar, alterar e partilhar **para uso pessoal e sem fins comerciais**. Vender, revender ou usar isto num negócio precisa de autorização: fala connosco no Instagram [@kcu.services](https://www.instagram.com/kcu.services).
+[PolyForm Noncommercial 1.0.0](LICENSE): podes usar, estudar, alterar e partilhar **para uso pessoal e sem fins comerciais**. Vender, revender ou usar isto num negócio precisa de autorização: fala connosco no Instagram [@kcuu.lab](https://www.instagram.com/kcuu.lab).
 
-**Marca e imagens:** o nome KCU, os logótipos e as imagens dos produtos são da KCU Services, com todos os direitos reservados. A licença cobre só o código e a documentação. Ver [MARCA.md](MARCA.md).
+**Marca e imagens:** o nome KCU, os logótipos e as imagens dos produtos são do KCU Lab, com todos os direitos reservados. A licença cobre só o código e a documentação. Ver [MARCA.md](MARCA.md).

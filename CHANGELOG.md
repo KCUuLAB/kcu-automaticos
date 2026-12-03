@@ -2,6 +2,10 @@
 
 Cada versão fica ligada ao episódio em que foi mostrada. As ideias da comunidade levam o nome de quem as deu.
 
+## Mudança de casa: 2026-12-03
+
+- O repositório passou da KCU Services para o **KCU Lab** ([github.com/KCUuLAB](https://github.com/KCUuLAB)), onde ficam as ferramentas grátis que aparecem nos vídeos. Os links antigos continuam a funcionar. Se já o tinhas clonado: `git remote set-url origin https://github.com/KCUuLAB/kcu-automaticos`.
+
 ## [Por lançar]: 2026-11-27
 
 - **Medir FPS** (novo): mede um jogo com o PresentMon oficial da Intel durante N segundos, deita fora os primeiros, e dá o FPS médio, o 1 % baixo, os frametimes e quem limita (CPU ou GPU). Grava o CSV e um resumo `ultima-medicao.json`, e volta a analisar capturas antigas com `-Csv`.
