@@ -7,6 +7,7 @@ De 5 em 5 minutos lê as **temperaturas do CPU e da GPU** (com o [LibreHardwareM
 | CPU, GPU, hot spot da GPU ou disco muito quentes | passa o limite `alerta` do `limites.json` (perto do limite, `aviso`, só aparece na página de estado) |
 | SMART falhado | o disco diz que está a falhar |
 | Setores realocados, pendentes, incorrigíveis, erros de media do NVMe | qualquer valor acima de 0 |
+| Discos SAS: defeitos novos e erros não corrigidos | qualquer valor acima de 0 (contam como realocados e incorrigíveis; a lista mostra também se o disco está online e se tem a cache de escrita ligada) |
 | NVMe gasto | `% gasto` igual ou acima de `nvme_gasto_pct` |
 | Não consegui ler os sensores | falta o LibreHardwareMonitor ou o smartctl |
 
