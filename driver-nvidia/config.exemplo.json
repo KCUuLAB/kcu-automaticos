@@ -1,0 +1,29 @@
+{
+  "_como": "Copia para config.json. psid e pfid: a serie e a placa no site da NVIDIA (ver o README). osid: 135 = Windows 11, 57 = Windows 10 64-bit.",
+  "psid": 0,
+  "pfid": 0,
+  "osid": 135,
+  "pasta_dados": "",
+  "dias_espera": 0,
+  "instaladores_guardar": 2,
+  "livre_min_gb": 3,
+  "gpu_max_pct": 10,
+  "gpu_amostras": 5,
+  "dias_ate_avisar_bloqueio": 3,
+  "processos_bloqueio": ["obs64", "obs32"],
+  "pastas_jogos": [
+    "C:\\Program Files (x86)\\Steam\\steamapps\\common",
+    "C:\\Program Files\\Epic Games",
+    "C:\\Riot Games",
+    "C:\\Program Files\\EA Games",
+    "C:\\XboxGames",
+    "C:\\Program Files (x86)\\GOG Galaxy\\Games"
+  ],
+  "steam_bibliotecas": "C:\\Program Files (x86)\\Steam\\steamapps\\libraryfolders.vdf",
+  "excecoes_jogos": [
+    "\\steamapps\\common\\wallpaper_engine\\",
+    "\\steamapps\\common\\Steamworks Shared\\",
+    "\\Epic Games\\Launcher\\",
+    "\\Riot Games\\Riot Client\\"
+  ]
+}

@@ -5,6 +5,7 @@ Cada versão fica ligada ao episódio em que foi mostrada. As ideias da comunida
 ## Ainda sem episódio: 2026-12-09
 
 - **Sensores**: passa a ler também discos SAS. Os defeitos novos e os erros não corrigidos dão alerta, tal como os setores realocados e incorrigíveis dos discos SATA, e a lista mostra se o disco está online e se tem a cache de escrita ligada.
+- **Driver NVIDIA** (novo): atualiza sozinho o driver Game Ready WHQL quando o PC está parado (placa sem uso, sem jogos abertos, com espaço e com o Restauro do Sistema ligado). Só descarrega de `download.nvidia.com`, confirma a assinatura da NVIDIA Corporation, cria um ponto de restauro e guarda o instalador anterior para o `-Reverter`. Nunca reinicia o PC. Tem `-Ensaio`, `-Estado`, `pausa.txt` e um `teste.ps1` das regras.
 
 ## Mudança de casa: 2026-12-03
 
