@@ -2,6 +2,10 @@
 
 Cada versão fica ligada ao episódio em que foi mostrada. As ideias da comunidade levam o nome de quem as deu.
 
+## Ainda sem episódio: 2026-12-09
+
+- **Sensores**: passa a ler também discos SAS. Os defeitos novos e os erros não corrigidos dão alerta, tal como os setores realocados e incorrigíveis dos discos SATA, e a lista mostra se o disco está online e se tem a cache de escrita ligada.
+
 ## Mudança de casa: 2026-12-03
 
 - O repositório passou da KCU Services para o **KCU Lab** ([github.com/KCUuLAB](https://github.com/KCUuLAB)), onde ficam as ferramentas grátis que aparecem nos vídeos. Os links antigos continuam a funcionar. Se já o tinhas clonado: `git remote set-url origin https://github.com/KCUuLAB/kcu-automaticos`.

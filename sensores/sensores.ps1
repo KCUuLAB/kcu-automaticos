@@ -54,11 +54,23 @@ if (Test-Path $smart) {
         foreach ($d in ((& $smart --scan -j | Out-String | ConvertFrom-Json).devices)) {
             $j = & $smart -j -H -A -i $d.name | Out-String | ConvertFrom-Json
             $attr = @{}; foreach ($a in $j.ata_smart_attributes.table) { $attr[[string]$a.id] = $a.raw.value }
+            # discos SAS/SCSI: nao tem atributos ATA. Defeitos novos (grown defect list) contam como realocados e os
+            # erros nao corrigidos do registo de erros como incorrigiveis; mostra tambem se esta online e a cache de escrita
+            $sas = $null
+            if ($d.type -eq 'scsi') {
+                $attr['5'] = $j.scsi_grown_defect_list
+                $attr['198'] = ($j.scsi_error_counter_log.PSObject.Properties.Value | ForEach-Object { [int64]$_.total_uncorrected_errors } | Measure-Object -Sum).Sum
+                $wc = if ((& $smart -g wcache $d.name | Out-String) -match 'Writeback Cache is:\s+Enabled') { 'ligada' } else { 'desligada' }
+                $pd = Get-PhysicalDisk | Where-Object { $_.SerialNumber -and $j.serial_number -and $_.SerialNumber.Trim() -like "*$($j.serial_number)*" } | Select-Object -First 1
+                $on = if (-not $pd) { 'online ?' } elseif ((Get-Disk -Number $pd.DeviceId).IsOffline) { 'OFFLINE' } else { 'online' }
+                $c = $j.scsi_start_stop_cycle_counter
+                $sas = "$on, cache de escrita $wc, $($j.scsi_grown_defect_list) defeitos, arranques $($c.accumulated_start_stop_cycles)/$($c.specified_cycle_count_over_device_lifetime)"
+            }
             $r.discos += [ordered]@{
                 disco = $d.name; modelo = $j.model_name; serie = $j.serial_number; saude = $(if ($j.smart_status) { if ($j.smart_status.passed) { 'PASSED' } else { 'FAILED' } } else { '?' })
                 temperatura = $j.temperature.current; horas = $j.power_on_time.hours
                 realocados = $attr['5']; pendentes = $attr['197']; incorrigiveis = $attr['198']
-                nvme_gasto_pct = $j.nvme_smart_health_information_log.percentage_used; nvme_erros_media = $j.nvme_smart_health_information_log.media_errors
+                sas = $sas; nvme_gasto_pct = $j.nvme_smart_health_information_log.percentage_used; nvme_erros_media = $j.nvme_smart_health_information_log.media_errors
             }
         }
     } catch { $r.erros += "discos: $($_.Exception.Message)" }
@@ -82,7 +94,7 @@ if ($gpu) { $lista += "GPU $gpu C" + $(if ($hot) { " (hot spot $hot C)" } else {
 foreach ($d in $r.discos) {
     $id = "$($d.modelo):$(if ($d.serie) { $d.serie } else { $d.disco })"  # chave por disco: dois discos iguais nao se misturam
     $nvme = $null -ne $d.nvme_gasto_pct
-    $lista += "$($d.modelo): $($d.saude), $($d.temperatura) C" + $(if ($nvme) { ", $($d.nvme_gasto_pct) % gasto" } else { ", $($d.horas) h" })
+    $lista += "$($d.modelo): $($d.saude), $($d.temperatura) C" + $(if ($nvme) { ", $($d.nvme_gasto_pct) % gasto" } else { ", $($d.horas) h" }) + $(if ($d.sas) { ", $($d.sas)" } else { '' })
     if ($d.saude -eq 'FAILED') { $falhou = $true; Add-Alerta "hw-disco-smart:$id" "Disco $($d.modelo): SMART FALHOU" }
     foreach ($k in 'realocados', 'pendentes', 'incorrigiveis', 'nvme_erros_media') { if ([int64]$d.$k -gt 0) { Add-Alerta "hw-disco-${k}:$id" "Disco $($d.modelo): $k = $($d.$k)" } }
     if ($nvme -and $L.nvme_gasto_pct -and $d.nvme_gasto_pct -ge $L.nvme_gasto_pct) { Add-Alerta "hw-disco-gasto:$id" "Disco $($d.modelo): $($d.nvme_gasto_pct) % gasto" }
