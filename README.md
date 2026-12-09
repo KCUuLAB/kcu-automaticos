@@ -1,10 +1,31 @@
-# KCU Automáticos ⚙️
+<div align="center"><a name="readme-top"></a>
 
-<p align="center">
-  <img src=".github/capa.png" alt="kcu-automaticos" width="820">
-</p>
+<img src=".github/capa.png" alt="KCU Automáticos" width="100%">
 
-[![Verificar](https://github.com/KCUuLAB/kcu-automaticos/actions/workflows/verificar.yml/badge.svg)](https://github.com/KCUuLAB/kcu-automaticos/actions/workflows/verificar.yml)
+# KCU Automáticos
+
+**Scripts que mantêm os PCs Windows a funcionar sozinhos.**
+
+[▶️ YouTube](https://www.youtube.com/@KCUuLab) · [💬 Discord](https://discord.gg/PB48nVT9Ze) · [🎬 KCU Estúdio](https://whop.com/kcu-estudio-8e1c/) · [💡 Ideias](https://github.com/orgs/KCUuLAB/discussions/categories/ideas)
+
+[![Verificar](https://github.com/KCUuLAB/kcu-automaticos/actions/workflows/verificar.yml/badge.svg)](https://github.com/KCUuLAB/kcu-automaticos/actions/workflows/verificar.yml) [![][licenca]](LICENSE) [![][commit]](https://github.com/KCUuLAB/kcu-automaticos/commits) [![][discord]][discord-link] [![][youtube]][youtube-link] [![][instagram]][instagram-link]
+
+</div>
+
+<details>
+<summary><kbd>Índice</kbd></summary>
+
+- [Como funciona](#como-funciona)
+- [O que está aqui](#o-que-está-aqui)
+- [Instalar](#instalar)
+- [Cuidados](#cuidados)
+- [Episódios](#episódios)
+- [FAQ](#faq)
+- [Mais do KCU Lab](#mais-do-kcu-lab)
+- [💬 Comunidade](#-comunidade)
+- [Licença](#licença)
+
+</details>
 
 **Os scripts que mantêm os nossos PCs Windows a funcionar sozinhos.** Limpam a RAM quando faz falta, desligam o PC de madrugada sem cortar o trabalho a ninguém, fazem manutenção, voltam a arrancar serviços que caem, vigiam temperaturas e discos e avisam no Discord quando algo corre mal, a dizer o que se passa e o que fazer.
 
@@ -38,6 +59,12 @@ flowchart LR
     noite & manut & vigia & maq -. "só quando importa" .-> discord
 ```
 
+<div align="right">
+
+[![][voltar]](#readme-top)
+
+</div>
+
 ## O que está aqui
 
 | Pasta | O que faz | Quando |
@@ -58,6 +85,12 @@ flowchart LR
 | [`medir-fps`](medir-fps) | Mede os FPS de um jogo com o PresentMon oficial da Intel: FPS médio, 1 % baixo, frametimes e quem limita (CPU ou GPU). Grava um resumo em JSON para comparar antes e depois. | à mão |
 | [`otimizar-windows`](otimizar-windows) | Tira telemetria, publicidade e sugestões, põe a limpeza automática semanal e (se pedires) afinações para jogos. Só definições documentadas, todas com `-Desfazer`. Lista completa no [README da pasta](otimizar-windows/README.md). | à mão, uma vez |
 | [`comum`](comum) | Peças partilhadas: correr escondido, criar tarefas, avisar no Discord. | — |
+
+<div align="right">
+
+[![][voltar]](#readme-top)
+
+</div>
 
 ## Instalar
 
@@ -125,11 +158,23 @@ powershell -File estado-pagina\arrancar_pagina.ps1 -Ensaio   # faz as verificaç
 
 Precisa do LibreHardwareMonitor (os `.dll` em `sensores\lhm\`) e do smartmontools. Os passos estão no [README da pasta](sensores/README.md).
 
+<div align="right">
+
+[![][voltar]](#readme-top)
+
+</div>
+
 ## Cuidados
 
 - **Lê antes de correr.** São scripts com permissões de administrador. Estão comentados linha a linha para os poderes entender.
 - **O limpar RAM não acelera um PC com pouca RAM.** Só evita os engasgos quando a cache do Windows ocupa a memória toda. Se o teu PC está sempre no limite, a solução é mais RAM.
 - **Os scripts só usam ASCII** (sem acentos), porque o PowerShell 5.1 lê mal os ficheiros sem BOM.
+
+<div align="right">
+
+[![][voltar]](#readme-top)
+
+</div>
 
 ## Episódios
 
@@ -138,6 +183,12 @@ Precisa do LibreHardwareMonitor (os `.dll` em `sensores\lhm\`) e do smartmontool
 | 00 | *em breve* | [ep00](../../tree/ep00) | Primeira versão pública |
 
 O que mudou em cada versão está no [CHANGELOG](CHANGELOG.md).
+
+<div align="right">
+
+[![][voltar]](#readme-top)
+
+</div>
 
 ## FAQ
 
@@ -153,12 +204,57 @@ Sim. Nesse caso tira o `desligar-noite` e fica com o vigia, a manutenção e o l
 **Tenho uma ideia.**
 Vai às [Discussions](https://github.com/orgs/KCUuLAB/discussions/categories/ideas).
 
+<div align="right">
+
+[![][voltar]](#readme-top)
+
+</div>
+
 ## Mais do KCU Lab
 
 O setup completo onde isto corre está no [kcu-stack](https://github.com/KCUuLAB/kcu-stack). Outras ferramentas em [github.com/KCUuLAB](https://github.com/KCUuLAB) e os vídeos no [YouTube](https://www.youtube.com/@KCUuLab).
+
+<div align="right">
+
+[![][voltar]](#readme-top)
+
+</div>
+
+## 💬 Comunidade
+
+| | |
+|---|---|
+| 💬 **[Discord do KCU Estúdio](https://discord.gg/PB48nVT9Ze)** | Conversa, tira dúvidas e pede ajuda privada por ticket. |
+| 💡 **[Ideias no GitHub](https://github.com/orgs/KCUuLAB/discussions/categories/ideas)** | Propõe melhorias: as boas entram, com o teu nome. |
+| ▶️ **[KCU Lab no YouTube](https://www.youtube.com/@KCUuLab)** | Vídeos completos, do início ao fim, sem cortes. |
+
+<div align="right">
+
+[![][voltar]](#readme-top)
+
+</div>
 
 ## Licença
 
 [PolyForm Noncommercial 1.0.0](LICENSE): podes usar, estudar, alterar e partilhar **para uso pessoal e sem fins comerciais**. Vender, revender ou usar isto num negócio precisa de autorização: fala connosco no Instagram [@kcuu.lab](https://www.instagram.com/kcuu.lab).
 
 **Marca e imagens:** o nome KCU, os logótipos e as imagens dos produtos são do KCU Lab, com todos os direitos reservados. A licença cobre só o código e a documentação. Ver [MARCA.md](MARCA.md).
+
+<div align="right">
+
+[![][voltar]](#readme-top)
+
+</div>
+
+
+[voltar]: https://img.shields.io/badge/VOLTAR_AO_TOPO-151515?style=flat-square&labelColor=black
+[discord]: https://img.shields.io/badge/Discord-comunidade-5865F2?style=flat-square&labelColor=black&logo=discord&logoColor=white
+[discord-link]: https://discord.gg/PB48nVT9Ze
+[instagram]: https://img.shields.io/badge/Instagram-kcuu.lab-E4405F?style=flat-square&labelColor=black&logo=instagram&logoColor=white
+[instagram-link]: https://www.instagram.com/kcuu.lab/
+[youtube]: https://img.shields.io/badge/YouTube-KCU_Lab-FF0000?style=flat-square&labelColor=black&logo=youtube&logoColor=white
+[youtube-link]: https://www.youtube.com/@KCUuLab
+[loja]: https://img.shields.io/badge/Loja-Whop-FA4616?style=flat-square&labelColor=black
+[loja-link]: https://whop.com/kcu-services/
+[licenca]: https://img.shields.io/badge/licença-PolyForm_NC_1.0-E2B04A?style=flat-square&labelColor=black
+[commit]: https://img.shields.io/github/last-commit/KCUuLAB/kcu-automaticos?style=flat-square&labelColor=black&color=E2B04A&label=atualizado
