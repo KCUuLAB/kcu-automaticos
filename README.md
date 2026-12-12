@@ -59,12 +59,6 @@ flowchart LR
     noite & manut & vigia & maq -. "só quando importa" .-> discord
 ```
 
-<div align="right">
-
-[![][voltar]](#readme-top)
-
-</div>
-
 ## O que está aqui
 
 | Pasta | O que faz | Quando |
@@ -86,12 +80,6 @@ flowchart LR
 | [`driver-nvidia`](driver-nvidia) | Atualiza o driver NVIDIA Game Ready (WHQL) quando o PC está parado: só de `download.nvidia.com`, só com a assinatura da NVIDIA, com ponto de restauro antes e o instalador anterior guardado para `-Reverter`. Não instala com jogos abertos ou a placa ocupada, e nunca reinicia. | 04:00 e depois de arrancar |
 | [`otimizar-windows`](otimizar-windows) | Tira telemetria, publicidade e sugestões, põe a limpeza automática semanal e (se pedires) afinações para jogos. Só definições documentadas, todas com `-Desfazer`. Lista completa no [README da pasta](otimizar-windows/README.md). | à mão, uma vez |
 | [`comum`](comum) | Peças partilhadas: correr escondido, criar tarefas, avisar no Discord. | — |
-
-<div align="right">
-
-[![][voltar]](#readme-top)
-
-</div>
 
 ## Instalar
 
@@ -159,12 +147,6 @@ powershell -File estado-pagina\arrancar_pagina.ps1 -Ensaio   # faz as verificaç
 
 Precisa do LibreHardwareMonitor (os `.dll` em `sensores\lhm\`) e do smartmontools. Os passos estão no [README da pasta](sensores/README.md).
 
-<div align="right">
-
-[![][voltar]](#readme-top)
-
-</div>
-
 ## Cuidados
 
 - **Lê antes de correr.** São scripts com permissões de administrador. Estão comentados linha a linha para os poderes entender.
@@ -185,12 +167,6 @@ Precisa do LibreHardwareMonitor (os `.dll` em `sensores\lhm\`) e do smartmontool
 
 O que mudou em cada versão está no [CHANGELOG](CHANGELOG.md).
 
-<div align="right">
-
-[![][voltar]](#readme-top)
-
-</div>
-
 ## FAQ
 
 **Funciona no Windows 10?**
@@ -205,21 +181,9 @@ Sim. Nesse caso tira o `desligar-noite` e fica com o vigia, a manutenção e o l
 **Tenho uma ideia.**
 Vai às [Discussions](https://github.com/orgs/KCUuLAB/discussions/categories/ideas).
 
-<div align="right">
-
-[![][voltar]](#readme-top)
-
-</div>
-
 ## Mais do KCU Lab
 
 O setup completo onde isto corre está no [kcu-stack](https://github.com/KCUuLAB/kcu-stack). Outras ferramentas em [github.com/KCUuLAB](https://github.com/KCUuLAB) e os vídeos no [YouTube](https://www.youtube.com/@KCUuLab).
-
-<div align="right">
-
-[![][voltar]](#readme-top)
-
-</div>
 
 ## 💬 Comunidade
 
@@ -246,7 +210,6 @@ O setup completo onde isto corre está no [kcu-stack](https://github.com/KCUuLAB
 [![][voltar]](#readme-top)
 
 </div>
-
 
 [voltar]: https://img.shields.io/badge/VOLTAR_AO_TOPO-151515?style=flat-square&labelColor=black
 [discord]: https://img.shields.io/badge/Discord-comunidade-5865F2?style=flat-square&labelColor=black&logo=discord&logoColor=white
