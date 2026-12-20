@@ -2,6 +2,10 @@
 
 Cada versão fica ligada ao episódio em que foi mostrada. As ideias da comunidade levam o nome de quem as deu.
 
+## Notas: 2026-12-20
+
+- O `desligar-noite` e o `reinicio-reserva` deixaram de correr nos nossos PCs. O código não mudou.
+
 ## Ainda sem episódio: 2026-12-09
 
 - **Sensores**: passa a ler também discos SAS. Os defeitos novos e os erros não corrigidos dão alerta, tal como os setores realocados e incorrigíveis dos discos SATA, e a lista mostra se o disco está online e se tem a cache de escrita ligada.

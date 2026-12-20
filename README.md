@@ -29,9 +29,11 @@
 
 **Os scripts que mantêm os nossos PCs Windows a funcionar sozinhos.** Limpam a RAM quando faz falta, desligam o PC de madrugada sem cortar o trabalho a ninguém, fazem manutenção, voltam a arrancar serviços que caem, vigiam temperaturas e discos e avisam no Discord quando algo corre mal, a dizer o que se passa e o que fazer.
 
-> São os mesmos scripts que usamos todos os dias, só que limpos de tudo o que é nosso. Pega, lê, adapta ao teu.
+> São os mesmos scripts que usamos, só que limpos de tudo o que é nosso. Pega, lê, adapta ao teu.
 >
-> *Windows automation scripts we run every day: smart RAM cleaner, safe nightly shutdown, maintenance, self-healing service watchdog with limited retries, CPU/GPU temperature and disk health sensors, full-context alerts, GPU release for ComfyUI, Wake-on-LAN, machine status and pending updates, a local "operations centre" status page with 7 health states, and reversible Windows tweaks. (In Portuguese.)*
+> **Nota (2026-12-20):** deixámos de usar o `desligar-noite` e o `reinicio-reserva` nos nossos PCs, porque agora há trabalho a correr de noite. Continuam aqui e funcionam.
+>
+> *Our Windows automation scripts: smart RAM cleaner, safe nightly shutdown, maintenance, self-healing service watchdog with limited retries, CPU/GPU temperature and disk health sensors, full-context alerts, GPU release for ComfyUI, Wake-on-LAN, machine status and pending updates, a local "operations centre" status page with 7 health states, and reversible Windows tweaks. (In Portuguese.)*
 
 ## Como funciona
 
