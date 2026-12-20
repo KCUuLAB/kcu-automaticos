@@ -1,92 +1,92 @@
 <div align="center"><a name="readme-top"></a>
 
-<img src=".github/capa.png" alt="KCU Automáticos" width="100%">
+<img src=".github/capa-en.png" alt="KCU Automáticos" width="100%">
 
 # KCU Automáticos
 
-**Scripts que mantêm os PCs Windows a funcionar sozinhos.**
+**Scripts that keep Windows PCs running by themselves.**
 
-[▶️ YouTube](https://www.youtube.com/@KCUuLab) · [💬 Discord](https://discord.gg/PB48nVT9Ze) · [🎬 KCU Estúdio](https://whop.com/kcu-estudio-8e1c/) · [💡 Ideias](https://github.com/orgs/KCUuLAB/discussions/categories/ideas)
+**English** · [Português (Portugal)](README.pt-PT.md)
 
-[![Verificar](https://github.com/KCUuLAB/kcu-automaticos/actions/workflows/verificar.yml/badge.svg)](https://github.com/KCUuLAB/kcu-automaticos/actions/workflows/verificar.yml) [![][licenca]](LICENSE) [![][commit]](https://github.com/KCUuLAB/kcu-automaticos/commits) [![][discord]][discord-link] [![][youtube]][youtube-link] [![][instagram]][instagram-link]
+[▶️ YouTube](https://www.youtube.com/@KCUuLab) · [💬 Discord](https://discord.gg/PB48nVT9Ze) · [🎬 KCU Estúdio](https://whop.com/kcu-estudio-8e1c/) · [💡 Ideas](https://github.com/orgs/KCUuLAB/discussions/categories/ideas)
+
+[![Check](https://github.com/KCUuLAB/kcu-automaticos/actions/workflows/verificar.yml/badge.svg)](https://github.com/KCUuLAB/kcu-automaticos/actions/workflows/verificar.yml) [![][licenca]](LICENSE) [![][commit]](https://github.com/KCUuLAB/kcu-automaticos/commits) [![][discord]][discord-link] [![][youtube]][youtube-link] [![][instagram]][instagram-link]
 
 </div>
 
 <details>
-<summary><kbd>Índice</kbd></summary>
+<summary><kbd>Contents</kbd></summary>
 
-- [Como funciona](#como-funciona)
-- [O que está aqui](#o-que-está-aqui)
-- [Instalar](#instalar)
-- [Cuidados](#cuidados)
-- [Episódios](#episódios)
+- [How it works](#how-it-works)
+- [What is here](#what-is-here)
+- [Install](#install)
+- [Precautions](#precautions)
+- [Episodes](#episodes)
 - [FAQ](#faq)
-- [Mais do KCU Lab](#mais-do-kcu-lab)
-- [💬 Comunidade](#-comunidade)
-- [Licença](#licença)
+- [More from KCU Lab](#more-from-kcu-lab)
+- [💬 Community](#-community)
+- [Licence](#licence)
 
 </details>
 
-**Os scripts que mantêm os nossos PCs Windows a funcionar sozinhos.** Limpam a RAM quando faz falta, desligam o PC de madrugada sem cortar o trabalho a ninguém, fazem manutenção, voltam a arrancar serviços que caem, vigiam temperaturas e discos e avisam no Discord quando algo corre mal, a dizer o que se passa e o que fazer.
+**The scripts that keep our Windows PCs running by themselves.** They clear the RAM when needed, shut the PC down in the small hours without interrupting anyone's work, do maintenance, restart services that go down, watch temperatures and disks, and warn on Discord when something goes wrong, saying what is happening and what to do.
 
-> São os mesmos scripts que usamos, só que limpos de tudo o que é nosso. Pega, lê, adapta ao teu.
+> These are the same scripts we use, just cleaned of everything that is ours. Take them, read them, adapt them to your own setup.
 >
-> **Nota (2026-12-20):** deixámos de usar o `desligar-noite` e o `reinicio-reserva` nos nossos PCs, porque agora há trabalho a correr de noite. Continuam aqui e funcionam.
->
-> *Our Windows automation scripts: smart RAM cleaner, safe nightly shutdown, maintenance, self-healing service watchdog with limited retries, CPU/GPU temperature and disk health sensors, full-context alerts, GPU release for ComfyUI, Wake-on-LAN, machine status and pending updates, a local "operations centre" status page with 7 health states, and reversible Windows tweaks. (In Portuguese.)*
+> **Note (2026-12-20):** we stopped using `desligar-noite` and `reinicio-reserva` on our PCs, because there is now work running at night. They stay here and they work.
 
-## Como funciona
+## How it works
 
 ```mermaid
 flowchart LR
-    agenda["🗓️ Agendador de Tarefas<br/>pasta \KCU\"] --> vbs["👻 iniciar_oculto.vbs<br/>corre sem janela"]
-    vbs --> ram["🧹 Limpar RAM<br/>30 em 30 min"]
-    vbs --> noite["🌙 Desligar noite<br/>01:00"]
-    vbs --> manut["🧽 Manutenção<br/>diária e semanal"]
-    vbs --> vigia["👀 Vigia de serviços<br/>5 em 5 min"]
-    vbs --> arr["🚀 Arranque<br/>ao entrar no Windows"]
-    vbs --> maq["🖥️ Estado das máquinas<br/>10 em 10 min"]
-    vbs --> sens["🌡️ Sensores<br/>5 em 5 min"]
-    vbs --> pag["📊 Página de estado<br/>7 estados"]
-    vigia --> gpu["🎮 Libertar GPU<br/>ComfyUI parado"]
-    vigia -- "caiu?" --> rearr["🔁 Volta a arrancar<br/>até 3 vezes em 24 h"]
-    rearr -- "esgotou" --> ajuda["🆘 Pede ajuda"]
-    noite -- "ocupado?" --> espera["⏳ Volta a ver<br/>daqui a 15 min"]
+    agenda["🗓️ Task Scheduler<br/>folder \KCU\"] --> vbs["👻 iniciar_oculto.vbs<br/>runs without a window"]
+    vbs --> ram["🧹 Clear RAM<br/>every 30 min"]
+    vbs --> noite["🌙 Night shutdown<br/>01:00"]
+    vbs --> manut["🧽 Maintenance<br/>daily and weekly"]
+    vbs --> vigia["👀 Service watchdog<br/>every 5 min"]
+    vbs --> arr["🚀 Startup<br/>when you log in to Windows"]
+    vbs --> maq["🖥️ Machine status<br/>every 10 min"]
+    vbs --> sens["🌡️ Sensors<br/>every 5 min"]
+    vbs --> pag["📊 Status page<br/>7 states"]
+    vigia --> gpu["🎮 Free the GPU<br/>ComfyUI idle"]
+    vigia -- "went down?" --> rearr["🔁 Starts again<br/>up to 3 times in 24 h"]
+    rearr -- "used up" --> ajuda["🆘 Asks for help"]
+    noite -- "busy?" --> espera["⏳ Checks again<br/>in 15 min"]
     maq -- "estado.json" --> pag
     sens -- "sensores.json" --> pag
-    vigia -- "tentativas" --> pag
-    otim["🛠️ Otimizar Windows<br/>à mão, uma vez"] -. "-Desfazer" .-> otim
-    sens & ajuda -- "abriu / fechou" --> alertas["🧾 Alertas<br/>problema, impacto, solução"]
+    vigia -- "attempts" --> pag
+    otim["🛠️ Optimise Windows<br/>by hand, once"] -. "-Desfazer" .-> otim
+    sens & ajuda -- "opened / closed" --> alertas["🧾 Alerts<br/>problem, impact, solution"]
     alertas --> discord["💬 Discord"]
-    noite & manut & vigia & maq -. "só quando importa" .-> discord
+    noite & manut & vigia & maq -. "only when it matters" .-> discord
 ```
 
-## O que está aqui
+## What is here
 
-| Pasta | O que faz | Quando |
+| Folder | What it does | When |
 |---|---|---|
-| [`limpar-ram`](limpar-ram) | Esvazia a "lista em espera" da RAM **só** quando há menos de 1 GB livre. Não mexe na memória dos programas. | de 30 em 30 min |
-| [`desligar-noite`](desligar-noite) | Desliga o PC de madrugada, **exceto** se alguém o estiver a usar, se a GPU ou a CPU estiverem ocupadas, se o Claude Code estiver a trabalhar ou se um programa da tua lista estiver aberto. Volta a tentar de 15 em 15 min. | 01:00 |
-| [`atualizar-ao-desligar`](atualizar-ao-desligar) | Antes de desligar à noite, vê o que há no Windows Update e no winget e diz o que **instalaria** (só software de segurança e os programas da tua lista). Por agora é só ensaio: não instala nada. | com o desligar noturno |
-| [`reinicio-reserva`](reinicio-reserva) | Reinicia o PC se ficou ligado e está parado há 30 min. | 05:00 |
-| [`manutencao`](manutencao) | Limpa temporários, relatórios de erro, a cache de atualizações e o Docker. Vigia a saúde dos discos e o espaço livre. | diária às 13:30, semanal ao domingo às 14:00 |
-| [`vigia-servicos`](vigia-servicos) | Vê se os teus serviços respondem. Se um falha duas vezes seguidas, volta a arrancá-lo, **no máximo 3 vezes em 24 h** e cada vez mais espaçado (logo, 30 min, 60 min); depois para e pede ajuda no Discord. Avisa se o PC se desligou de repente (falta de luz). | de 5 em 5 min |
-| [`sensores`](sensores) | Lê as temperaturas do CPU e da GPU (LibreHardwareMonitor) e a saúde dos discos (smartctl). Limites num ficheiro teu. Avisa quando um alerta abre e quando fecha, nunca a repetir. Sinal de vida para o Healthchecks, se quiseres. | de 5 em 5 min |
-| [`alertas`](alertas) | O formato dos avisos, em Python e PowerShell, com um catálogo: cada aviso diz equipamento, serviço, hora, problema, evidência, impacto, histórico, causa provável, solução e estado, com nível `CRITICAL`, `HIGH`, `MEDIUM` ou `LOW`. | usado pelos outros |
-| [`libertar-gpu`](libertar-gpu) | Quando o ComfyUI está parado com modelos na placa, descarrega-os para os jogos terem a GPU toda. | com o vigia |
-| [`arranque`](arranque) | Ao entrares no Windows, abre os programas e serviços da tua lista, **só** se ainda não estiverem abertos. Vê pela porta ou pelo processo. | ao entrar |
-| [`acordar-wol`](acordar-wol) | Liga outro PC da casa por Wake-on-LAN e espera que ele responda. | à mão |
-| [`estado-maquinas`](estado-maquinas) | Vê se as máquinas da tua lista estão ligadas (ping ou porta) e se têm atualizações pendentes: este PC (Windows Update), Linux com apt, Mac, ou um comando teu por SSH. Escreve `estado.json` e `estado.html` e avisa quando uma cai. | de 10 em 10 min (atualizações de 6 em 6 h) |
-| [`estado-pagina`](estado-pagina) | Um "centro de operações" pequeno, **só neste PC** (127.0.0.1): cada serviço e cada máquina com um de 7 estados (Saudável, Aviso, Degradado, A recuperar, Desatualizado, Falhou, Desligado), a partir das tuas verificações, do `estado-maquinas`, do `vigia-servicos` e dos `sensores`. Python, sem instalar nada além do Python. | ao entrar |
-| [`medir-fps`](medir-fps) | Mede os FPS de um jogo com o PresentMon oficial da Intel: FPS médio, 1 % baixo, frametimes e quem limita (CPU ou GPU). Grava um resumo em JSON para comparar antes e depois. | à mão |
-| [`driver-nvidia`](driver-nvidia) | Atualiza o driver NVIDIA Game Ready (WHQL) quando o PC está parado: só de `download.nvidia.com`, só com a assinatura da NVIDIA, com ponto de restauro antes e o instalador anterior guardado para `-Reverter`. Não instala com jogos abertos ou a placa ocupada, e nunca reinicia. | 04:00 e depois de arrancar |
-| [`otimizar-windows`](otimizar-windows) | Tira telemetria, publicidade e sugestões, põe a limpeza automática semanal e (se pedires) afinações para jogos. Só definições documentadas, todas com `-Desfazer`. Lista completa no [README da pasta](otimizar-windows/README.md). | à mão, uma vez |
-| [`comum`](comum) | Peças partilhadas: correr escondido, criar tarefas, avisar no Discord. | — |
+| [`limpar-ram`](limpar-ram) | Empties the RAM "standby list" **only** when there is less than 1 GB free. It does not touch the programs' memory. | every 30 min |
+| [`desligar-noite`](desligar-noite) | Shuts the PC down in the small hours, **unless** someone is using it, the GPU or the CPU are busy, Claude Code is working or a program from your list is open. It tries again every 15 min. | 01:00 |
+| [`atualizar-ao-desligar`](atualizar-ao-desligar) | Before shutting down at night, it checks what is in Windows Update and winget and says what it **would install** (only security software and the programs on your list). For now it is only a rehearsal: it installs nothing. | with the night shutdown |
+| [`reinicio-reserva`](reinicio-reserva) | Restarts the PC if it was left on and has been idle for 30 min. | 05:00 |
+| [`manutencao`](manutencao) | Cleans temporary files, error reports, the update cache and Docker. Watches disk health and free space. | daily at 13:30, weekly on Sunday at 14:00 |
+| [`vigia-servicos`](vigia-servicos) | Checks whether your services respond. If one fails twice in a row, it starts it again, **at most 3 times in 24 h** and each time further apart (right away, 30 min, 60 min); then it stops and asks for help on Discord. It warns you if the PC shut down suddenly (a power cut). | every 5 min |
+| [`sensores`](sensores) | Reads the CPU and GPU temperatures (LibreHardwareMonitor) and the disks' health (smartctl). Limits in a file of your own. It warns when an alert opens and when it closes, never repeating itself. A heartbeat for Healthchecks, if you want. | every 5 min |
+| [`alertas`](alertas) | The format of the notices, in Python and PowerShell, with a catalogue: each notice gives equipment, service, time, problem, evidence, impact, history, probable cause, solution and state, with level `CRITICAL`, `HIGH`, `MEDIUM` or `LOW`. | used by the others |
+| [`libertar-gpu`](libertar-gpu) | When ComfyUI is idle with models on the card, it unloads them so games get the whole GPU. | with the watchdog |
+| [`arranque`](arranque) | When you log in to Windows, it opens the programs and services on your list, **only** if they are not open yet. It checks by port or by process. | at login |
+| [`acordar-wol`](acordar-wol) | Turns on another PC in the house by Wake-on-LAN and waits for it to answer. | by hand |
+| [`estado-maquinas`](estado-maquinas) | Checks whether the machines on your list are on (ping or port) and whether they have pending updates: this PC (Windows Update), Linux with apt, Mac, or a command of your own over SSH. It writes `estado.json` and `estado.html` and warns when one goes down. | every 10 min (updates every 6 h) |
+| [`estado-pagina`](estado-pagina) | A small "operations centre", **only on this PC** (127.0.0.1): each service and each machine with one of 7 states (Healthy, Warning, Degraded, Recovering, Outdated, Failed, Off), from your checks, `estado-maquinas`, `vigia-servicos` and `sensores`. Python, with nothing to install besides Python. | at login |
+| [`medir-fps`](medir-fps) | Measures a game's FPS with Intel's official PresentMon: average FPS, 1% low, frametimes and what is limiting it (CPU or GPU). It saves a JSON summary to compare before and after. | by hand |
+| [`driver-nvidia`](driver-nvidia) | Updates the NVIDIA Game Ready (WHQL) driver when the PC is idle: only from `download.nvidia.com`, only with NVIDIA's signature, with a restore point first and the previous installer kept for `-Reverter`. It does not install with games open or the card busy, and it never restarts. | 04:00 and after startup |
+| [`otimizar-windows`](otimizar-windows) | Removes telemetry, ads and suggestions, sets up weekly automatic cleaning and (if you ask) gaming tweaks. Only documented settings, all with `-Desfazer`. Full list in the [folder's README](otimizar-windows/README.md). | by hand, once |
+| [`comum`](comum) | Shared pieces: running hidden, creating tasks, warning on Discord. | - |
 
-## Instalar
+## Install
 
-1. Descarrega o repositório para uma pasta fixa, por exemplo `C:\kcu-automaticos`.
-2. Abre o **PowerShell como administrador** e corre o `instalar.ps1` de cada pasta que queres:
+1. Download the repository to a fixed folder, for example `C:\kcu-automaticos`.
+2. Open **PowerShell as administrator** and run the `instalar.ps1` of each folder you want:
 
    ```powershell
    cd C:\kcu-automaticos
@@ -95,7 +95,7 @@ flowchart LR
    powershell -ExecutionPolicy Bypass -File manutencao\instalar.ps1
    ```
 
-3. **Testa primeiro em modo ensaio.** Mostra o que faria, sem apagar nem desligar nada:
+3. **Test first in rehearsal mode.** It shows what it would do, without deleting or shutting down anything:
 
    ```powershell
    powershell -File limpar-ram\limpar_ram.ps1 -Ensaio
@@ -106,54 +106,54 @@ flowchart LR
    powershell -File otimizar-windows\otimizar_windows.ps1 -Ensaio
    ```
 
-4. Para desinstalar, corre o mesmo `instalar.ps1` com `-Remover`.
+4. To uninstall, run the same `instalar.ps1` with `-Remover`.
 
-### Avisos no Discord (opcional)
+### Discord notices (optional)
 
-Cria um webhook no teu canal (Definições do canal → Integrações → Webhooks) e guarda-o **numa variável de ambiente**, nunca no código:
+Create a webhook in your channel (Channel Settings → Integrations → Webhooks) and keep it **in an environment variable**, never in the code:
 
 ```powershell
 [Environment]::SetEnvironmentVariable('KCU_DISCORD_WEBHOOK', 'https://discord.com/api/webhooks/...', 'User')
 ```
 
-### Ligar o PC sozinho de manhã
+### Turning the PC on by itself in the morning
 
-O desligar noturno só faz sentido se o PC voltar a ligar sozinho. Na BIOS, procura **"RTC Alarm"**, **"Power On By RTC"** ou **"Resume by Alarm"** e põe a hora (por exemplo, 09:00). O nome muda de marca para marca.
+The night shutdown only makes sense if the PC turns itself back on. In the BIOS, look for **"RTC Alarm"**, **"Power On By RTC"** or **"Resume by Alarm"** and set the time (for example, 09:00). The name changes from brand to brand.
 
-### Vigia de serviços
+### Service watchdog
 
-Copia `servicos.exemplo.json` para `servicos.json` e põe lá os teus serviços. Cada um precisa de:
-- uma forma de ver se está vivo: `url` (responde?) ou `processo` (está aberto?);
-- uma forma de o voltar a arrancar: `tarefa` (uma tarefa agendada) ou `programa` (um .exe);
-- opcionalmente, `matar`: um texto do comando dos processos a fechar antes de arrancar de novo.
+Copy `servicos.exemplo.json` to `servicos.json` and put your services in it. Each one needs:
+- a way to check whether it is alive: `url` (does it respond?) or `processo` (is it open?);
+- a way to start it again: `tarefa` (a scheduled task) or `programa` (an .exe);
+- optionally, `matar`: a piece of the command text of the processes to close before starting again.
 
-Um serviço que não volta não fica a ser reiniciado para sempre: o vigia tenta **no máximo 3 vezes em 24 h** (a 1.ª logo, a 2.ª 30 min depois, a 3.ª 60 min depois dessa). Depois disso deixa-o em paz e pede ajuda **uma vez** no Discord, no formato dos [`alertas`](alertas); quando o serviço voltar, avisa também. As tentativas ficam em `vigia_servicos.estado.json`, que a página de estado lê.
+A service that does not come back is not restarted forever: the watchdog tries **at most 3 times in 24 h** (the 1st right away, the 2nd 30 min later, the 3rd 60 min after that). After that it leaves it alone and asks for help **once** on Discord, in the format of [`alertas`](alertas); when the service comes back, it tells you too. The attempts are kept in `vigia_servicos.estado.json`, which the status page reads.
 
-### Estado das máquinas
+### Machine status
 
-Copia `maquinas.exemplo.json` para `maquinas.json`. Cada máquina tem um `nome` e:
-- `host` (responde ao ping?) e/ou `porta` (a porta TCP aceita ligação? conta mais do que o ping, porque há redes que o bloqueiam). Sem nenhum dos dois, é este PC;
-- opcionalmente `atualizacoes`: `windows` (este PC), `apt` (Debian, Ubuntu, Proxmox), `macos`, ou `comando` com um `comando` teu que escreve uma linha por atualização pendente. Os três últimos precisam de `ssh` (`utilizador@host`) **com chave, sem password**: testa antes com `ssh utilizador@host echo ok`. Não uses aspas duplas no `comando` (o PowerShell 5.1 estraga-as).
+Copy `maquinas.exemplo.json` to `maquinas.json`. Each machine has a `nome` and:
+- `host` (does it answer ping?) and/or `porta` (does the TCP port accept a connection? this counts for more than ping, because some networks block it). With neither of the two, it is this PC;
+- optionally `atualizacoes`: `windows` (this PC), `apt` (Debian, Ubuntu, Proxmox), `macos`, or `comando` with a `comando` of your own that writes one line per pending update. The last three need `ssh` (`utilizador@host`) **with a key, no password**: test first with `ssh utilizador@host echo ok`. Do not use double quotes in the `comando` (PowerShell 5.1 breaks them).
 
-Nada é instalado: só se procura o que está pendente. O resultado fica em `estado.json` e `estado.html`, ao lado do script.
+Nothing is installed: it only looks for what is pending. The result goes in `estado.json` and `estado.html`, next to the script.
 
-### Página de estado
+### Status page
 
-Precisa do Python 3.8 ou mais recente. Copia `verificacoes.exemplo.json` para `verificacoes.json` e põe lá os teus serviços (`url` ou `porta`, e `host` se não for este PC). Se `maquinas`, `vigia` e `sensores` apontarem para os ficheiros do `estado-maquinas`, do `vigia-servicos` e dos `sensores`, a página junta tudo e dá a cada serviço e a cada máquina um de **7 estados** (as regras estão no [README da pasta](estado-pagina/README.md)). Abre `http://127.0.0.1:8765`. A página escuta só neste PC; não fica visível na rede.
+It needs Python 3.8 or newer. Copy `verificacoes.exemplo.json` to `verificacoes.json` and put your services in it (`url` or `porta`, and `host` if it is not this PC). If `maquinas`, `vigia` and `sensores` point to the files of `estado-maquinas`, `vigia-servicos` and `sensores`, the page brings it all together and gives each service and each machine one of **7 states** (the rules are in the [folder's README](estado-pagina/README.md)). Open `http://127.0.0.1:8765`. The page only listens on this PC; it is not visible on the network.
 
 ```powershell
-powershell -File estado-pagina\arrancar_pagina.ps1 -Ensaio   # faz as verificações uma vez e mostra-as
+powershell -File estado-pagina\arrancar_pagina.ps1 -Ensaio   # runs the checks once and shows them
 ```
 
-### Sensores
+### Sensors
 
-Precisa do LibreHardwareMonitor (os `.dll` em `sensores\lhm\`) e do smartmontools. Os passos estão no [README da pasta](sensores/README.md).
+It needs LibreHardwareMonitor (the `.dll` files in `sensores\lhm\`) and smartmontools. The steps are in the [folder's README](sensores/README.md).
 
-## Cuidados
+## Precautions
 
-- **Lê antes de correr.** São scripts com permissões de administrador. Estão comentados linha a linha para os poderes entender.
-- **O limpar RAM não acelera um PC com pouca RAM.** Só evita os engasgos quando a cache do Windows ocupa a memória toda. Se o teu PC está sempre no limite, a solução é mais RAM.
-- **Os scripts só usam ASCII** (sem acentos), porque o PowerShell 5.1 lê mal os ficheiros sem BOM.
+- **Read before you run.** These are scripts with administrator permissions. They are commented line by line so you can understand them.
+- **Clearing RAM does not speed up a PC with little RAM.** It only avoids the stutters when the Windows cache takes up all the memory. If your PC is always at its limit, the fix is more RAM.
+- **The scripts only use ASCII** (no accents), because PowerShell 5.1 reads files without a BOM badly.
 
 <div align="right">
 
@@ -161,39 +161,39 @@ Precisa do LibreHardwareMonitor (os `.dll` em `sensores\lhm\`) e do smartmontool
 
 </div>
 
-## Episódios
+## Episodes
 
-| Ep. | Vídeo | Código | O que mudou |
+| Ep. | Video | Code | What changed |
 |---|---|---|---|
-| 00 | *em breve* | [ep00](../../tree/ep00) | Primeira versão pública |
+| 00 | *coming soon* | [ep00](../../tree/ep00) | First public version |
 
-O que mudou em cada versão está no [CHANGELOG](CHANGELOG.md).
+What changed in each version is in the [CHANGELOG](CHANGELOG.md).
 
 ## FAQ
 
-**Funciona no Windows 10?**
-Sim, no 10 e no 11. A versão do PowerShell que já vem com o Windows chega.
+**Does it work on Windows 10?**
+Yes, on 10 and on 11. The PowerShell version that already comes with Windows is enough.
 
-**O desligar noturno desligou-me o PC a meio de um jogo!**
-Não devia: ele não desliga se usaste o rato ou o teclado nos últimos 20 min, nem com a GPU acima de 30 %. Se aconteceu, abre uma *issue* com o `desligar_noite.log`.
+**The night shutdown turned my PC off in the middle of a game!**
+It should not: it does not shut down if you used the mouse or the keyboard in the last 20 min, or with the GPU above 30%. If it happened, open an *issue* with the `desligar_noite.log`.
 
-**Posso pôr isto num servidor sem ninguém a usar?**
-Sim. Nesse caso tira o `desligar-noite` e fica com o vigia, a manutenção e o limpar RAM.
+**Can I put this on a server that nobody uses?**
+Yes. In that case, remove `desligar-noite` and keep the watchdog, the maintenance and the RAM clearing.
 
-**Tenho uma ideia.**
-Vai às [Discussions](https://github.com/orgs/KCUuLAB/discussions/categories/ideas).
+**I have an idea.**
+Go to the [Discussions](https://github.com/orgs/KCUuLAB/discussions/categories/ideas).
 
-## Mais do KCU Lab
+## More from KCU Lab
 
-O setup completo onde isto corre está no [kcu-stack](https://github.com/KCUuLAB/kcu-stack). Outras ferramentas em [github.com/KCUuLAB](https://github.com/KCUuLAB) e os vídeos no [YouTube](https://www.youtube.com/@KCUuLab).
+The complete setup where this runs is in [kcu-stack](https://github.com/KCUuLAB/kcu-stack). Other tools at [github.com/KCUuLAB](https://github.com/KCUuLAB) and the videos on [YouTube](https://www.youtube.com/@KCUuLab).
 
-## 💬 Comunidade
+## 💬 Community
 
 | | |
 |---|---|
-| 💬 **[Discord do KCU Estúdio](https://discord.gg/PB48nVT9Ze)** | Conversa, tira dúvidas e pede ajuda privada por ticket. |
-| 💡 **[Ideias no GitHub](https://github.com/orgs/KCUuLAB/discussions/categories/ideas)** | Propõe melhorias: as boas entram, com o teu nome. |
-| ▶️ **[KCU Lab no YouTube](https://www.youtube.com/@KCUuLab)** | Vídeos completos, do início ao fim, sem cortes. |
+| 💬 **[KCU Estúdio Discord](https://discord.gg/PB48nVT9Ze)** | Chat, ask questions and get private help by ticket. |
+| 💡 **[Ideas on GitHub](https://github.com/orgs/KCUuLAB/discussions/categories/ideas)** | Suggest improvements: the good ones go in, with your name. |
+| ▶️ **[KCU Lab on YouTube](https://www.youtube.com/@KCUuLab)** | Full videos, from start to finish, with no cuts. |
 
 <div align="right">
 
@@ -201,11 +201,11 @@ O setup completo onde isto corre está no [kcu-stack](https://github.com/KCUuLAB
 
 </div>
 
-## Licença
+## Licence
 
-[PolyForm Noncommercial 1.0.0](LICENSE): podes usar, estudar, alterar e partilhar **para uso pessoal e sem fins comerciais**. Vender, revender ou usar isto num negócio precisa de autorização: fala connosco no Instagram [@kcuu.lab](https://www.instagram.com/kcuu.lab).
+[PolyForm Noncommercial 1.0.0](LICENSE): you can use, study, change and share this **for personal, non-commercial use**. Selling, reselling or using this in a business needs permission: talk to us on Instagram [@kcuu.lab](https://www.instagram.com/kcuu.lab).
 
-**Marca e imagens:** o nome KCU, os logótipos e as imagens dos produtos são do KCU Lab, com todos os direitos reservados. A licença cobre só o código e a documentação. Ver [MARCA.md](MARCA.md).
+**Brand and images:** the KCU name, the logos and the product images belong to KCU Lab, all rights reserved. The licence covers only the code and the documentation. See [MARCA.md](MARCA.md).
 
 <div align="right">
 
@@ -214,7 +214,7 @@ O setup completo onde isto corre está no [kcu-stack](https://github.com/KCUuLAB
 </div>
 
 [voltar]: https://img.shields.io/badge/VOLTAR_AO_TOPO-151515?style=flat-square&labelColor=black
-[discord]: https://img.shields.io/badge/Discord-comunidade-5865F2?style=flat-square&labelColor=black&logo=discord&logoColor=white
+[discord]: https://img.shields.io/badge/Discord-community-5865F2?style=flat-square&labelColor=black&logo=discord&logoColor=white
 [discord-link]: https://discord.gg/PB48nVT9Ze
 [instagram]: https://img.shields.io/badge/Instagram-kcuu.lab-E4405F?style=flat-square&labelColor=black&logo=instagram&logoColor=white
 [instagram-link]: https://www.instagram.com/kcuu.lab/
@@ -222,5 +222,5 @@ O setup completo onde isto corre está no [kcu-stack](https://github.com/KCUuLAB
 [youtube-link]: https://www.youtube.com/@KCUuLab
 [loja]: https://img.shields.io/badge/Loja-Whop-FA4616?style=flat-square&labelColor=black
 [loja-link]: https://whop.com/kcu-services/
-[licenca]: https://img.shields.io/badge/licença-PolyForm_NC_1.0-E2B04A?style=flat-square&labelColor=black
-[commit]: https://img.shields.io/github/last-commit/KCUuLAB/kcu-automaticos?style=flat-square&labelColor=black&color=E2B04A&label=atualizado
+[licenca]: https://img.shields.io/badge/licence-PolyForm_NC_1.0-E2B04A?style=flat-square&labelColor=black
+[commit]: https://img.shields.io/github/last-commit/KCUuLAB/kcu-automaticos?style=flat-square&labelColor=black&color=E2B04A&label=updated
