@@ -213,14 +213,14 @@ The complete setup where this runs is in [kcu-stack](https://github.com/KCUuLAB/
 
 </div>
 
-[voltar]: https://img.shields.io/badge/VOLTAR_AO_TOPO-151515?style=flat-square&labelColor=black
+[voltar]: https://img.shields.io/badge/BACK_TO_TOP-151515?style=flat-square&labelColor=black
 [discord]: https://img.shields.io/badge/Discord-community-5865F2?style=flat-square&labelColor=black&logo=discord&logoColor=white
 [discord-link]: https://discord.gg/PB48nVT9Ze
 [instagram]: https://img.shields.io/badge/Instagram-kcuu.lab-E4405F?style=flat-square&labelColor=black&logo=instagram&logoColor=white
 [instagram-link]: https://www.instagram.com/kcuu.lab/
 [youtube]: https://img.shields.io/badge/YouTube-KCU_Lab-FF0000?style=flat-square&labelColor=black&logo=youtube&logoColor=white
 [youtube-link]: https://www.youtube.com/@KCUuLab
-[loja]: https://img.shields.io/badge/Loja-Whop-FA4616?style=flat-square&labelColor=black
+[loja]: https://img.shields.io/badge/Store-Whop-FA4616?style=flat-square&labelColor=black
 [loja-link]: https://whop.com/kcu-services/
 [licenca]: https://img.shields.io/badge/licence-PolyForm_NC_1.0-E2B04A?style=flat-square&labelColor=black
 [commit]: https://img.shields.io/github/last-commit/KCUuLAB/kcu-automaticos?style=flat-square&labelColor=black&color=E2B04A&label=updated
