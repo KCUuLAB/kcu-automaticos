@@ -83,28 +83,40 @@ flowchart LR
 
 ## Instalar
 
-1. Descarrega o repositório para uma pasta fixa, por exemplo `C:\kcu-automaticos`.
-2. Abre o **PowerShell como administrador** e corre o `instalar.ps1` de cada pasta que queres:
+Precisas do Windows 10 ou 11. O PowerShell que já vem com ele chega. Começa por uma pasta só.
+
+1. **Descarrega** o repositório para uma pasta fixa, por exemplo `C:\kcu-automaticos`.
+2. **Lê o README da pasta** que queres usar e prepara a configuração, se ela pedir uma (os ficheiros `.exemplo.json`).
+3. **Ensaia.** Abre o **PowerShell como administrador**. Estes comandos mostram o que fariam, sem apagar nem desligar nada:
 
    ```powershell
    cd C:\kcu-automaticos
-   powershell -ExecutionPolicy Bypass -File limpar-ram\instalar.ps1
-   powershell -ExecutionPolicy Bypass -File desligar-noite\instalar.ps1 -Hora 01:00
-   powershell -ExecutionPolicy Bypass -File manutencao\instalar.ps1
+   powershell -ExecutionPolicy Bypass -File limpar-ram\limpar_ram.ps1 -Ensaio
+   powershell -ExecutionPolicy Bypass -File desligar-noite\desligar_noite.ps1 -Ensaio
+   powershell -ExecutionPolicy Bypass -File manutencao\manutencao.ps1 -Semanal -Ensaio
+   powershell -ExecutionPolicy Bypass -File estado-maquinas\estado_maquinas.ps1 -Ensaio -Completo
+   powershell -ExecutionPolicy Bypass -File sensores\sensores.ps1 -Ensaio
+   powershell -ExecutionPolicy Bypass -File driver-nvidia\driver_nvidia.ps1 -Ensaio
+   powershell -ExecutionPolicy Bypass -File otimizar-windows\otimizar_windows.ps1 -Ensaio
    ```
 
-3. **Testa primeiro em modo ensaio.** Mostra o que faria, sem apagar nem desligar nada:
+   O `vigia-servicos`, o `libertar-gpu` e o `reinicio-reserva` não têm modo de ensaio: lê o README da pasta antes de os instalares.
+4. **Confere** se o que apareceu é mesmo o que queres.
+5. **Instala** só as tarefas que escolheste:
 
    ```powershell
-   powershell -File limpar-ram\limpar_ram.ps1 -Ensaio
-   powershell -File desligar-noite\desligar_noite.ps1 -Ensaio
-   powershell -File manutencao\manutencao.ps1 -Semanal -Ensaio
-   powershell -File estado-maquinas\estado_maquinas.ps1 -Ensaio -Completo
-   powershell -File sensores\sensores.ps1 -Ensaio
-   powershell -File otimizar-windows\otimizar_windows.ps1 -Ensaio
+   powershell -ExecutionPolicy Bypass -File limpar-ram\instalar.ps1
+   powershell -ExecutionPolicy Bypass -File manutencao\instalar.ps1
+   powershell -ExecutionPolicy Bypass -File desligar-noite\instalar.ps1 -Hora 01:00
    ```
 
-4. Para desinstalar, corre o mesmo `instalar.ps1` com `-Remover`.
+6. **Verifica** que as tarefas ficaram criadas:
+
+   ```powershell
+   Get-ScheduledTask -TaskPath '\KCU\'
+   ```
+
+7. **Para remover**, corre o mesmo `instalar.ps1` com `-Remover`. Para parar só por uns dias, desativa a tarefa no Agendador de Tarefas, na pasta `KCU`.
 
 ### Avisos no Discord (opcional)
 
