@@ -37,7 +37,7 @@ O texto dos avisos segue o formato de [`alertas`](../alertas): problema, evidên
    powershell -ExecutionPolicy Bypass -File sensores\instalar.ps1 -Remover   # tira a tarefa; depois podes apagar sensores.json, sensores.historico.json, hc.url e a pasta lhm
    ```
 
-Os avisos vão para o webhook da variável `KCU_DISCORD_WEBHOOK` (ver o [README principal](../README.md#avisos-no-discord-opcional)).
+Os avisos vão para o webhook da variável `KCU_DISCORD_WEBHOOK` (ver o [README principal](../README.pt-PT.md#avisos-no-discord-opcional)).
 
 ### Vigia de fora (opcional)
 

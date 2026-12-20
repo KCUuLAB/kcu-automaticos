@@ -29,11 +29,9 @@
 
 </details>
 
-**Os scripts que mantêm os nossos PCs Windows a funcionar sozinhos.** Limpam a RAM quando faz falta, desligam o PC de madrugada sem cortar o trabalho a ninguém, fazem manutenção, voltam a arrancar serviços que caem, vigiam temperaturas e discos e avisam no Discord quando algo corre mal, a dizer o que se passa e o que fazer.
+**Scripts que mantêm um PC Windows a funcionar sozinho.** Limpam a RAM quando faz falta, desligam o PC de madrugada sem cortar o trabalho a ninguém, fazem manutenção, voltam a arrancar serviços que caem, vigiam temperaturas e discos e avisam no Discord quando algo corre mal, a dizer o que se passa e o que fazer.
 
-> São os mesmos scripts que usamos, só que limpos de tudo o que é nosso. Pega, lê, adapta ao teu.
->
-> **Nota (2026-12-20):** deixámos de usar o `desligar-noite` e o `reinicio-reserva` nos nossos PCs, porque agora há trabalho a correr de noite. Continuam aqui e funcionam.
+> Cada pasta é independente: instala só as que te fazem falta. As horas são as predefinidas e mudam-se ao instalar. Não uses o `desligar-noite` nem o `reinicio-reserva` num PC que trabalha de noite.
 
 ## Como funciona
 
@@ -63,7 +61,7 @@ flowchart LR
 
 ## O que está aqui
 
-| Pasta | O que faz | Quando |
+| Pasta | O que faz | Quando (podes mudar) |
 |---|---|---|
 | [`limpar-ram`](limpar-ram) | Esvazia a "lista em espera" da RAM **só** quando há menos de 1 GB livre. Não mexe na memória dos programas. | de 30 em 30 min |
 | [`desligar-noite`](desligar-noite) | Desliga o PC de madrugada, **exceto** se alguém o estiver a usar, se a GPU ou a CPU estiverem ocupadas, se o Claude Code estiver a trabalhar ou se um programa da tua lista estiver aberto. Volta a tentar de 15 em 15 min. | 01:00 |
@@ -185,7 +183,7 @@ Vai às [Discussions](https://github.com/orgs/KCUuLAB/discussions/categories/ide
 
 ## Mais do KCU Lab
 
-O setup completo onde isto corre está no [kcu-stack](https://github.com/KCUuLAB/kcu-stack). Outras ferramentas em [github.com/KCUuLAB](https://github.com/KCUuLAB) e os vídeos no [YouTube](https://www.youtube.com/@KCUuLab).
+Queres montar um servidor em casa? O guia é o [kcu-stack](https://github.com/KCUuLAB/kcu-stack). Outras ferramentas em [github.com/KCUuLAB](https://github.com/KCUuLAB) e os vídeos no [YouTube](https://www.youtube.com/@KCUuLab).
 
 ## 💬 Comunidade
 

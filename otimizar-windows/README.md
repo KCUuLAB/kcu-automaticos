@@ -39,14 +39,13 @@ O `-Ensaio` mostra cada definição com o valor atual e o novo (`0 -> 1`) e diz 
 | `-SemIndexacao` | Desativa o serviço `WSearch` (indexação). Poupa o disco, mas a pesquisa no Explorador, no Iniciar e no Outlook fica mais lenta. | `services.msc` → `Windows Search` em Automático (Arranque Atrasado). |
 | `-RemoverApps` | Desinstala, **para a tua conta**, apps de origem: Clipchamp, Notícias, Meteorologia, Bing Search, Solitaire, Hub de Comentários, Dev Home, Office Hub, Cortana, Pessoas, Mapas, Portal de Realidade Mista, Visualizador 3D, Skype. Mostra a lista e pede **sempre** confirmação, mesmo com `-Tudo`. | **Não se desfaz com `-Desfazer`.** Reinstala pela Microsoft Store. |
 
-## O que tirámos da versão que usamos em casa, e porquê
+## O que ficou de fora, e porquê
 
 - **Serviço `dmwappushservice` e serviço `InventorySvc`, tarefas `Microsoft Compatibility Appraiser`, `MareBackup` e `StartupAppTask`:** fazem parte da inscrição em MDM e das verificações de compatibilidade que o Windows Update usa antes de oferecer uma nova versão do Windows. Desligá-los pode bloquear atualizações ou a gestão do PC pela empresa.
 - **Serviços `PhoneSvc`, `WalletService`, `SEMgrSvc`, `TrkWks`:** já só arrancam quando são precisos e desligá-los pode estragar a Ligação ao Telemóvel, os pagamentos por NFC ou os atalhos que seguem ficheiros movidos. O ganho é quase nenhum.
 - **Controlo parental (`WpcMonSvc`, tarefas `FamilySafety*`):** desligá-lo num PC usado por crianças desliga a proteção sem ninguém dar por isso.
 - **Desinstalar Teams, Outlook, To Do, Power Automate, Ligação ao Telemóvel e Obter Ajuda:** há quem precise deles (e o Obter Ajuda é usado pelas resoluções de problemas do Windows 11).
 - **`VRROptimizeEnable` nos jogos:** depende do monitor; o script já não substitui as tuas opções de DirectX, só acrescenta a dos jogos em janela.
-- Tudo o que era só da nossa máquina (pastas e atalhos nossos).
 
 ## Cuidados
 

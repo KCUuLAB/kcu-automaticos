@@ -29,11 +29,9 @@
 
 </details>
 
-**The scripts that keep our Windows PCs running by themselves.** They clear the RAM when needed, shut the PC down in the small hours without interrupting anyone's work, do maintenance, restart services that go down, watch temperatures and disks, and warn on Discord when something goes wrong, saying what is happening and what to do.
+**Scripts that keep a Windows PC running by itself.** They clear the RAM when needed, shut the PC down in the small hours without interrupting anyone's work, do maintenance, restart services that go down, watch temperatures and disks, and warn on Discord when something goes wrong, saying what is happening and what to do.
 
-> These are the same scripts we use, just cleaned of everything that is ours. Take them, read them, adapt them to your own setup.
->
-> **Note (2026-12-20):** we stopped using `desligar-noite` and `reinicio-reserva` on our PCs, because there is now work running at night. They stay here and they work.
+> Each folder is independent: install only the ones you need. The times are the defaults and you can change them when installing. Do not use `desligar-noite` or `reinicio-reserva` on a PC that works at night.
 
 ## How it works
 
@@ -63,7 +61,7 @@ flowchart LR
 
 ## What is here
 
-| Folder | What it does | When |
+| Folder | What it does | When (you can change it) |
 |---|---|---|
 | [`limpar-ram`](limpar-ram) | Empties the RAM "standby list" **only** when there is less than 1 GB free. It does not touch the programs' memory. | every 30 min |
 | [`desligar-noite`](desligar-noite) | Shuts the PC down in the small hours, **unless** someone is using it, the GPU or the CPU are busy, Claude Code is working or a program from your list is open. It tries again every 15 min. | 01:00 |
@@ -185,7 +183,7 @@ Go to the [Discussions](https://github.com/orgs/KCUuLAB/discussions/categories/i
 
 ## More from KCU Lab
 
-The complete setup where this runs is in [kcu-stack](https://github.com/KCUuLAB/kcu-stack). Other tools at [github.com/KCUuLAB](https://github.com/KCUuLAB) and the videos on [YouTube](https://www.youtube.com/@KCUuLab).
+Want to build a home server? The guide is [kcu-stack](https://github.com/KCUuLAB/kcu-stack). Other tools at [github.com/KCUuLAB](https://github.com/KCUuLAB) and the videos on [YouTube](https://www.youtube.com/@KCUuLab).
 
 ## 💬 Community
 

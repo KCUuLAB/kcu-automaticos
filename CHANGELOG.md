@@ -2,9 +2,9 @@
 
 Cada versão fica ligada ao episódio em que foi mostrada. As ideias da comunidade levam o nome de quem as deu.
 
-## Notas: 2026-12-20
+## Documentação: 2026-12-20
 
-- O `desligar-noite` e o `reinicio-reserva` deixaram de correr nos nossos PCs. O código não mudou.
+- README revisto em português e em inglês: diz que as horas são predefinições e quando não usar o `desligar-noite` e o `reinicio-reserva`.
 
 ## Ainda sem episódio: 2026-12-09
 
